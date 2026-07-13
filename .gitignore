@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Java / Maven
+api/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Node
+web/node_modules/
+web/dist/
+node_modules/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+*.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log

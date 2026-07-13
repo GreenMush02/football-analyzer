@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsa-pipeline"
+version = "0.1.0"
+description = "Team Shape Analyzer — ingestion + tactical metrics pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "statsbombpy>=1.11",
+    "pandas>=2.1",
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9",
+    "mplsoccer>=1.2",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+tsa-pipeline = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
